@@ -1,0 +1,1 @@
+Fixed `mysql.grant_exists` (and so `mysql_grants.present`) for `ALL` on `*.*` against MySQL 8.4: the expected privilege set is now read from the server via `SHOW PRIVILEGES`, falling back to the built-in list (saltstack/salt#68567).
