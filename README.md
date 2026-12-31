@@ -29,7 +29,7 @@ fork):
 
 ```bash
 # Clone the repo
-git clone --origin upstream git@github.com:salt-extensions/saltext-mysql.git
+git clone --origin upstream git@github.com:SaltStackNG/saltext-mysql.git
 
 # Change to the repo dir
 cd saltext-mysql
@@ -104,11 +104,11 @@ sincerely appreciate every contribution!
 
 [comments]: https://conventionalcomments.org/
 [direnv]: https://direnv.net
-[discussions]: https://github.com/salt-extensions/saltext-mysql/discussions
-[docs]: https://salt-extensions.github.io/saltext-mysql/
+[discussions]: https://github.com/SaltStackNG/saltext-mysql/discussions
+[docs]: https://saltstackng.github.io/saltext-mysql/
 [first-steps]: https://salt-extensions.github.io/salt-extension-copier/topics/creation.html#initialize-the-python-virtual-environment
-[issues]: https://github.com/salt-extensions/saltext-mysql/issues
-[prs]: https://github.com/salt-extensions/saltext-mysql/pulls
+[issues]: https://github.com/SaltStackNG/saltext-mysql/issues
+[prs]: https://github.com/SaltStackNG/saltext-mysql/pulls
 [rendering-docs]: https://salt-extensions.github.io/salt-extension-copier/topics/documenting/building.html
 [running-tests]: https://salt-extensions.github.io/salt-extension-copier/topics/testing/running.html
 [salt-extensions-guide]: https://salt-extensions.github.io/salt-extension-copier/
