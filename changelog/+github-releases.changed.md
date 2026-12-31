@@ -1,1 +1,0 @@
-Publish SaltStack NG releases of the extension as wheels on the GitHub releases page of https://github.com/SaltStackNG/saltext-mysql instead of PyPI, where the `saltext.mysql` name belongs to the upstream project.
