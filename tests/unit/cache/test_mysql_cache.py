@@ -193,6 +193,89 @@ def test_init_client():
             assert mysql_cache.__context__["mysql_fresh_connection"]
 
 
+def _ls_with_rows(bank, rows):
+    """
+    Run ls() against a mocked ``SELECT bank, etcd_key`` result and return the
+    result together with the ``run_query`` mock.
+    """
+    cursor = MagicMock()
+    cursor.fetchall.return_value = rows
+    with patch.object(mysql_cache, "_init_client"):
+        with patch.dict(
+            mysql_cache.__context__,
+            {"mysql_table_name": "salt", "mysql_client": MagicMock()},
+        ):
+            with patch.object(mysql_cache, "run_query") as mock_run_query:
+                mock_run_query.return_value = (cursor, len(rows))
+                result = mysql_cache.ls(bank=bank)
+    return result, mock_run_query
+
+
+def test_ls_direct_keys():
+    """
+    Tests that ls() returns direct keys stored under exactly the given bank.
+
+    After store(bank='fnord/kevin/stuart', key='roscivs', data=...) the cache
+    contract requires cache.list('fnord/kevin/stuart') == ['roscivs'].
+    """
+    result, mock_run_query = _ls_with_rows(
+        "fnord/kevin/stuart", [("fnord/kevin/stuart", "roscivs")]
+    )
+    assert sorted(result) == ["roscivs"]
+    mock_run_query.assert_called_once()
+    assert mock_run_query.call_args.kwargs["args"] == (
+        "fnord/kevin/stuart",
+        "fnord/kevin/stuart/%",
+    )
+
+
+def test_ls_subbanks_for_manage_present():
+    """
+    Tests that ls() returns sub-bank names when data is stored under nested
+    banks: the manage.present use case (saltstack/salt#66102).
+
+    Minion data is stored as store(bank='minions/<id>', key='data', ...), so
+    cache.list('minions') must return the minion IDs.
+    """
+    result, _ = _ls_with_rows(
+        "minions",
+        [
+            ("minions/minion1", "data"),
+            ("minions/minion1", "mine"),
+            ("minions/minion2", "data"),
+        ],
+    )
+    assert sorted(result) == ["minion1", "minion2"]
+
+
+def test_ls_combined_direct_and_subbanks():
+    """
+    Tests that ls() returns both direct keys and first-level sub-bank names
+    when both are present, without duplicates and without deeper path parts.
+    """
+    result, _ = _ls_with_rows(
+        "somebank",
+        [
+            ("somebank", "key1"),
+            ("somebank", "key2"),
+            ("somebank/child", "x"),
+            ("somebank/child/grandchild", "y"),
+        ],
+    )
+    assert sorted(result) == ["child", "key1", "key2"]
+
+
+def test_ls_trailing_slash():
+    """
+    Tests that a trailing slash in the bank name does not change the result.
+    """
+    result, mock_run_query = _ls_with_rows(
+        "somebank/", [("somebank", "key1"), ("somebank/child", "x")]
+    )
+    assert sorted(result) == ["child", "key1"]
+    assert mock_run_query.call_args.kwargs["args"] == ("somebank", "somebank/%")
+
+
 def test_create_table():
     """
     Tests that the _create_table
