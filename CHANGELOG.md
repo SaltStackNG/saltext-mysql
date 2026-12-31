@@ -4,6 +4,20 @@ This project uses [Semantic Versioning](https://semver.org/) - MAJOR.MINOR.PATCH
 
 # Changelog
 
+## 1.1.2 (2026-12-31)
+
+
+### Changed
+
+- Publish SaltStack NG releases of the extension as wheels on the GitHub releases page of https://github.com/SaltStackNG/saltext-mysql instead of PyPI, where the `saltext.mysql` name belongs to the upstream project.
+
+
+### Fixed
+
+- Fixed `mysql.db_remove` so it refuses to drop the `information_schema` system database, which the guard previously misspelled as `information_scheme` (saltstack/salt#54938).
+- Fixed `mysql.grant_exists` (and so `mysql_grants.present`) for `ALL` on `*.*` against MySQL 8.4: the expected privilege set is now read from the server via `SHOW PRIVILEGES`, falling back to the built-in list (saltstack/salt#68567).
+- Fixed `mysql.user_chpass` (and so `mysql_user.present`) setting unix_socket authentication on MariaDB >= 10.4, where `mysql.user` is a view and cannot be updated: `ALTER USER ... IDENTIFIED VIA unix_socket` is used instead (saltstack/salt#62169).
+
 ## 1.1.1 (2026-10-27)
 
 
