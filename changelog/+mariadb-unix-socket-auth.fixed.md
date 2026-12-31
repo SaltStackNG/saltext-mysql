@@ -1,0 +1,1 @@
+Fixed `mysql.user_chpass` (and so `mysql_user.present`) setting unix_socket authentication on MariaDB >= 10.4, where `mysql.user` is a view and cannot be updated: `ALTER USER ... IDENTIFIED VIA unix_socket` is used instead (saltstack/salt#62169).
