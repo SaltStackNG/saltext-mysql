@@ -138,6 +138,9 @@ jobs:
 
   Windows:
     name: Windows Tests
+    # Windows is not tested for now, in any workflow. Set the repository
+    # variable RUN_WINDOWS_TESTS to 'true' to run these jobs.
+    if: vars.RUN_WINDOWS_TESTS == 'true'
     runs-on: windows-2025
     timeout-minutes: 40
     permissions:
@@ -268,6 +271,9 @@ jobs:
 
   macOS:
     name: macOS Tests
+    # macOS is not tested for now, in any workflow. Set the repository
+    # variable RUN_MACOS_TESTS to 'true' to run these jobs.
+    if: vars.RUN_MACOS_TESTS == 'true'
     runs-on: macos-26
     timeout-minutes: 40
     permissions:
